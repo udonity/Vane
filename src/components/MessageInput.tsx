@@ -54,7 +54,7 @@ const MessageInput = () => {
         setMessage('');
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' && !e.shiftKey && !loading) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && !loading) {
           e.preventDefault();
           sendMessage(message);
           setMessage('');
